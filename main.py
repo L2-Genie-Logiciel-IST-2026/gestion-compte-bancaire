@@ -1,10 +1,8 @@
-# main.py
-from compte import CompteBancaire
-from operations import afficher_infos
+from banque import CompteBancaire, afficher_infos
 
 
 def main():
-    # Instanciation de l'objet
+    # Création d'un objet
     mon_compte = CompteBancaire("Jean", 100)
 
     while True:
@@ -13,23 +11,14 @@ def main():
         choix = input("Votre choix : ")
 
         if choix == "1":
-            try:
-                mt = float(input("Montant à déposer : "))
-                if mon_compte.deposer(mt):
-                    print("Dépôt réussi.")
-            except ValueError:
-                print("Erreur : Veuillez entrer un nombre.")
-
+            mt = float(input("Montant : "))
+            if mon_compte.deposer(mt):
+                print("Succès.")
         elif choix == "2":
-            try:
-                mt = float(input("Montant à retirer : "))
-                if not mon_compte.retirer(mt):
-                    print("Erreur : Solde insuffisant.")
-            except ValueError:
-                print("Erreur : Veuillez entrer un nombre.")
-
+            mt = float(input("Montant : "))
+            if not mon_compte.retirer(mt):
+                print("Erreur : Solde ou montant invalide.")
         elif choix == "3":
-            print("Au revoir !")
             break
 
 

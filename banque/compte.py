@@ -1,11 +1,11 @@
-# compte.py
-
 class CompteBancaire:
+    # Attribut de classe (partagé par tous les comptes)
     banque_nom = "MaBanque Pro"
 
     def __init__(self, titulaire, solde_initial=0):
+        # Attributs d'instance
         self.titulaire = titulaire
-        self._solde = solde_initial
+        self._solde = solde_initial  # Le '_' indique un accès protégé
         self.tentatives_echouees = 0
 
     @property
